@@ -1,0 +1,402 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PySparkLab — Interactive AI &amp; Python Practice Hub</title>
+  <meta name="description" content="Zero-video interactive Python and AI prompt engineering lessons, instant quizzes, and copy-paste cheat sheets." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center text-base shadow-sm">Py</div>
+        <div>
+          <p class="font-bold text-white leading-tight text-sm sm:text-base">PySparkLab</p>
+          <p class="text-[11px] text-slate-400">Zero-Video AI &amp; Python Practice</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden sm:flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-full px-3 py-1 text-xs">
+          <span class="text-slate-400">Progress:</span>
+          <span id="headerScore" class="font-bold text-emerald-400">0 / 6 Quizzes</span>
+        </div>
+        <button id="openProBtn" class="text-xs font-semibold px-3 py-2 rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition">
+          Pro Kit ($12)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- Hero -->
+    <section class="text-center max-w-2xl mx-auto space-y-2">
+      <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+        No Long Videos · Learn by Doing
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+        Master Python &amp; AI Workflows in 5-Minute Drills
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400">
+        Bite-sized code examples, instant-feedback quizzes, and copy-paste prompt templates built for fast solo builders.
+      </p>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="flex flex-wrap items-center justify-center gap-2 bg-slate-900 border border-slate-800 p-1.5 rounded-2xl max-w-lg mx-auto">
+      <button data-tab="python" class="tab-btn flex-1 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-emerald-500 text-slate-950">
+        Python Track
+      </button>
+      <button data-tab="ai" class="tab-btn flex-1 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:bg-slate-800">
+        AI Prompts
+      </button>
+      <button data-tab="cheatsheet" class="tab-btn flex-1 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:bg-slate-800">
+        Cheat Sheet
+      </button>
+    </nav>
+
+    <!-- Progress Bar -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="space-y-1 flex-1">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-300">Track Mastery</span>
+          <span id="progressText" class="text-emerald-400 font-semibold">0% Complete (0/6)</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+          <div id="progressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+      <button id="resetProgressBtn" class="text-xs text-slate-400 hover:text-white underline self-start sm:self-center">
+        Reset Progress
+      </button>
+    </section>
+
+    <!-- Lessons Container -->
+    <section id="pythonView" class="tab-panel space-y-4"></section>
+    <section id="aiView" class="tab-panel hidden space-y-4"></section>
+    <section id="cheatsheetView" class="tab-panel hidden space-y-4"></section>
+
+    <!-- Pro CTA Banner -->
+    <section class="bg-gradient-to-r from-emerald-600/20 to-cyan-600/20 border border-emerald-500/30 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1 max-w-xl">
+        <p class="text-xs font-semibold uppercase tracking-wide text-emerald-400">Coming Soon · Builder Pro Pack</p>
+        <h3 class="text-lg sm:text-xl font-bold text-white">50 Ready Python Mini-Projects &amp; AI Automation Prompts</h3>
+        <p class="text-xs sm:text-sm text-slate-300">
+          Includes copy-paste automation scripts, printable PDF cheat sheets, and guided weekly project checklists.
+        </p>
+      </div>
+      <button id="openProBtnBottom" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400 transition">
+        Preview Pro Kit ($12)
+      </button>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 py-4">
+      © 2026 PySparkLab · Zero-Video AI &amp; Python Practice Hub
+    </footer>
+  </main>
+
+  <!-- Pro Modal -->
+  <div id="proModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-xs font-semibold text-emerald-400 uppercase">Builder Pro Kit</p>
+          <h3 class="text-lg font-bold text-white">AI &amp; Python Launch Pack — $12</h3>
+        </div>
+        <button id="closeProBtn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+        <li>50 bite-sized Python automation mini-scripts</li>
+        <li>100 battle-tested AI coding &amp; content prompts</li>
+        <li>Printable high-res Python + Prompting PDF cheat sheets</li>
+        <li>Zero-video 30-day builder tracker (checkout launching soon)</li>
+      </ul>
+      <div class="pt-2 flex justify-end">
+        <button id="closeProBtn2" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-sm font-bold hover:bg-emerald-400">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-emerald-500 text-slate-950 text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50"></div>
+
+  <script>
+    const pythonLessons = [
+      {
+        id: 'py1',
+        tag: 'Lesson 1 · Python',
+        title: 'Variables & f-Strings',
+        summary: 'Store numbers or text in variables and plug them cleanly into readable output using f-strings.',
+        code: `site = "WorkPayCalcs"\nvisitors = 1250\nrpm = 12.0\nearnings = (visitors / 1000) * rpm\nprint(f"{site} est: \${earnings:.2f}")`,
+        quiz: {
+          q: 'What does this script print?',
+          options: ['WorkPayCalcs est: $15.00', 'WorkPayCalcs est: $12.00', 'site est: $15.00', 'Error: cannot multiply'],
+          correct: 0,
+          explain: '(1250 / 1000) * 12.0 = 1.25 * 12.0 = 15.0, formatted to 2 decimal places ($15.00).'
+        }
+      },
+      {
+        id: 'py2',
+        tag: 'Lesson 2 · Python',
+        title: 'Loops & Filtering Lists',
+        summary: 'Use list comprehensions to filter winners or high-value items in a single clean line.',
+        code: `clicks = [12, 45, 8, 92, 31]\nhigh = [c for c in clicks if c >= 30]\nprint(len(high))`,
+        quiz: {
+          q: 'What value does print(len(high)) output?',
+          options: ['2', '3', '4', '5'],
+          correct: 1,
+          explain: 'Three numbers are >= 30: 45, 92, and 31 — so len(high) is 3.'
+        }
+      },
+      {
+        id: 'py3',
+        tag: 'Lesson 3 · Python',
+        title: 'Functions & Safe Division',
+        summary: 'Wrap reusable calculations in functions and guard against dividing by zero.',
+        code: `def calc_margin(revenue, cost):\n    if revenue <= 0:\n        return 0\n    return round(((revenue - cost) / revenue) * 100, 1)\n\nprint(calc_margin(100, 65))`,
+        quiz: {
+          q: 'What does calc_margin(100, 65) return?',
+          options: ['65.0', '35.0', '53.8', '0'],
+          correct: 1,
+          explain: 'Profit is 100 - 65 = 35. Divided by 100 and multiplied by 100 gives 35.0%.'
+        }
+      }
+    ];
+
+    const aiLessons = [
+      {
+        id: 'ai1',
+        tag: 'Lesson 1 · AI Prompting',
+        title: 'The Role + Constraint + Output Formula',
+        summary: 'Vague prompts give generic answers. Lock down the role, audience, length, and format in one prompt.',
+        code: `Act as a senior frontend developer.\nBuild a single-file HTML compound interest calculator.\nConstraints: mobile-first, no external CSS files, include formula + FAQ.\nOutput: clean complete code only.`,
+        quiz: {
+          q: 'Which part stops the AI from returning half-finished pseudocode?',
+          options: ['Leaving the prompt short', 'Specifying "clean complete code only"', 'Asking twice in a row', 'Removing the audience'],
+          correct: 1,
+          explain: 'Explicit output constraints force complete, ready-to-paste results instead of placeholders.'
+        }
+      },
+      {
+        id: 'ai2',
+        tag: 'Lesson 2 · AI Workflows',
+        title: 'Iterative Debugging Prompt',
+        summary: 'Instead of saying "it is broken", paste the exact error message and ask for the minimal root-cause fix.',
+        code: `Error: "Not a valid URL" when pasting into Pinterest Website field.\nContext: Mobile Chrome paste from markdown link.\nTask: Explain the cause in 1 line and give the exact plain URL format to paste.`,
+        quiz: {
+          q: 'Why does sharing the exact error message save time?',
+          options: ['AI skips guessing and targets the real cause', 'It makes the answer longer', 'It changes browser settings automatically', 'No reason'],
+          correct: 0,
+          explain: 'Exact error text eliminates guesswork and produces a precise fix on the first try.'
+        }
+      },
+      {
+        id: 'ai3',
+        tag: 'Lesson 3 · AI Product Building',
+        title: 'Turning Ideas into Working MVPs Fast',
+        summary: 'Break any big SaaS idea into one smallest working screen with zero backend before adding payments.',
+        code: `Goal: Launch a free printable math worksheet tool today.\nScope v1: grade dropdown + topic + random generator + Print PDF.\nSkip for v1: user accounts, database, payment gateway.`,
+        quiz: {
+          q: 'What should you skip when building version 1 (MVP) of a new tool?',
+          options: ['Working core generator', 'Clean mobile layout', 'User accounts & complex databases', 'Clear headline'],
+          correct: 2,
+          explain: 'Shipping the core value first lets you test traffic and demand before investing in auth/backend.'
+        }
+      }
+    ];
+
+    const cheatItems = [
+      { title: 'List Comprehension (Filter)', code: 'winners = [x for x in items if x["clicks"] > 50]' },
+      { title: 'Safe Dictionary Read', code: 'val = data.get("rpm", 0.0)' },
+      { title: 'Try / Except Guard', code: 'try:\n    result = a / b\nexcept ZeroDivisionError:\n    result = 0' },
+      { title: 'AI Fast-Build Prompt Skeleton', code: 'Role: [Expert]\nTask: [Exact deliverable]\nRules: [Constraints & tech stack]\nFormat: [Code / Table / Bullet list]' }
+    ];
+
+    const STORAGE_KEY = 'pysparklab_done_v1';
+    let completed = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) completed = new Set(saved);
+    } catch (e) {}
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); } catch (e) {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = pythonLessons.length + aiLessons.length;
+      const done = completed.size;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('headerScore').textContent = `${done} / ${total} Quizzes`;
+      document.getElementById('progressText').textContent = `${pct}% Complete (${done}/${total})`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied!'); } catch (e) { showToast('Select & copy manually'); }
+      document.body.removeChild(ta);
+    }
+
+    function renderLessonList(containerId, list) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+
+      list.forEach((lesson) => {
+        const isDone = completed.has(lesson.id);
+        const card = document.createElement('article');
+        card.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4';
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-start justify-between gap-2';
+        header.innerHTML = `
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-emerald-400">${lesson.tag}</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white mt-0.5">${lesson.title}</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">${lesson.summary}</p>
+          </div>
+          <span class="badge text-[11px] font-semibold px-2.5 py-1 rounded-full ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">
+            ${isDone ? 'Completed' : 'Quiz Pending'}
+          </span>
+        `;
+
+        const codeWrap = document.createElement('div');
+        codeWrap.className = 'relative bg-slate-950 border border-slate-800 rounded-xl p-4 overflow-x-auto';
+        const pre = document.createElement('pre');
+        pre.className = 'text-xs sm:text-sm text-emerald-300 whitespace-pre-wrap';
+        pre.textContent = lesson.code;
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'absolute top-2.5 right-2.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 transition';
+        copyBtn.textContent = 'Copy';
+        copyBtn.addEventListener('click', () => copyText(lesson.code));
+        codeWrap.appendChild(pre);
+        codeWrap.appendChild(copyBtn);
+
+        const quizBox = document.createElement('div');
+        quizBox.className = 'bg-slate-800/50 border border-slate-700/60 rounded-xl p-4 space-y-3';
+        const qTitle = document.createElement('p');
+        qTitle.className = 'text-sm font-semibold text-white';
+        qTitle.textContent = `Quick Check: ${lesson.quiz.q}`;
+        quizBox.appendChild(qTitle);
+
+        const feedback = document.createElement('p');
+        feedback.className = 'hidden text-xs rounded-lg p-2.5';
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+        lesson.quiz.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'text-left text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-500 text-slate-200 transition';
+          btn.textContent = optText;
+          btn.addEventListener('click', () => {
+            if (idx === lesson.quiz.correct) {
+              completed.add(lesson.id);
+              saveProgress();
+              feedback.className = 'text-xs rounded-lg p-2.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+              feedback.textContent = `Correct! ${lesson.quiz.explain}`;
+              const badge = card.querySelector('.badge');
+              badge.className = 'badge text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+              badge.textContent = 'Completed';
+              showToast('Quiz passed!');
+            } else {
+              feedback.className = 'text-xs rounded-lg p-2.5 bg-rose-500/15 text-rose-300 border border-rose-500/30';
+              feedback.textContent = 'Not quite — try another option!';
+            }
+          });
+          optsWrap.appendChild(btn);
+        });
+
+        quizBox.appendChild(optsWrap);
+        quizBox.appendChild(feedback);
+
+        card.appendChild(header);
+        card.appendChild(codeWrap);
+        card.appendChild(quizBox);
+        container.appendChild(card);
+      });
+    }
+
+    function renderCheatSheet() {
+      const container = document.getElementById('cheatsheetView');
+      container.innerHTML = '';
+      cheatItems.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col gap-3';
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-2';
+        top.innerHTML = `<h3 class="font-bold text-sm sm:text-base text-white">${item.title}</h3>`;
+        const btn = document.createElement('button');
+        btn.className = 'text-xs font-semibold px-3 py-1 rounded-lg bg-slate-800 text-emerald-400 hover:bg-slate-700 transition';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', () => copyText(item.code));
+        top.appendChild(btn);
+
+        const pre = document.createElement('pre');
+        pre.className = 'bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-300 overflow-x-auto whitespace-pre-wrap';
+        pre.textContent = item.code;
+
+        card.appendChild(top);
+        card.appendChild(pre);
+        container.appendChild(card);
+      });
+    }
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = {
+      python: document.getElementById('pythonView'),
+      ai: document.getElementById('aiView'),
+      cheatsheet: document.getElementById('cheatsheetView')
+    };
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach((b) => {
+          b.className = b === btn
+            ? 'tab-btn flex-1 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-emerald-500 text-slate-950'
+            : 'tab-btn flex-1 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:bg-slate-800';
+        });
+        Object.keys(panels).forEach((k) => {
+          panels[k].classList.toggle('hidden', k !== target);
+        });
+      });
+    });
+
+    document.getElementById(
