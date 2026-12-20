@@ -398,5 +398,26 @@
         });
       });
     });
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      completed.clear();
+      saveProgress();
+      renderLessonList('pythonView', pythonLessons);
+      renderLessonList('aiView', aiLessons);
+      showToast('Progress reset');
+    });
 
-    document.getElementById(
+    const proModal = document.getElementById('proModal');
+    document.getElementById('openProBtn').addEventListener('click', () => proModal.classList.remove('hidden'));
+    document.getElementById('openProBtnBottom').addEventListener('click', () => proModal.classList.remove('hidden'));
+    document.getElementById('closeProBtn').addEventListener('click', () => proModal.classList.add('hidden'));
+    document.getElementById('closeProBtn2').addEventListener('click', () => proModal.classList.add('hidden'));
+    proModal.addEventListener('click', (e) => { if (e.target === proModal) proModal.classList.add('hidden'); });
+
+    renderLessonList('pythonView', pythonLessons);
+    renderLessonList('aiView', aiLessons);
+    renderCheatSheet();
+    updateProgressUI();
+  </script>
+</body>
+</html>
+
